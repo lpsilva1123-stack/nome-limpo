@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano Nome Limpo 2027: planilha e guia para organizar suas dívidas</title>
+<meta name="description" content="Planilha e guia em PDF para listar suas dívidas, descobrir a sobra do mês e saber qual pagar primeiro. R$ 19,90, pagamento único.">
+<meta name="theme-color" content="#ffe600">
+<link rel="canonical" href="https://limp-a-nome.site/">
+<meta property="og:url" content="https://limp-a-nome.site/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Plano Nome Limpo 2027">
+<meta property="og:description" content="Saiba exatamente o que você deve e qual dívida pagar primeiro. Planilha + guia por R$ 19,90.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffe600'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='%23161616' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --tinta:#161616; --texto:#46464a; --linha:#dedee2; --cinza:#f4f4f6; --branco:#fff;
+  --amarelo:#ffe600; --amarelo-esc:#f2d900; --verde:#0b7a3b; --verde-claro:#e2f5e9;
+  --raio:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;color:var(--texto);background:var(--branco)}
+h1,h2,h3,strong{color:var(--tinta)}
+h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.15rem,8.6vw,3.7rem)}
+h2{font-size:clamp(1.75rem,6.2vw,2.6rem)}
+h3{font-size:1.18rem;font-weight:700;line-height:1.3}
+ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
+
+.caixa{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:60px 0}
+.fundo{background:var(--cinza)}
+.intro{margin-top:14px;max-width:56ch}
+.marca{background:linear-gradient(transparent 58%,var(--amarelo) 58%,var(--amarelo) 94%,transparent 94%)}
+
+.botao{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px 24px;border-radius:14px;background:var(--amarelo);color:var(--tinta);font-weight:800;font-size:1.1rem;line-height:1.2;text-align:center;text-decoration:none;transition:background .15s}
+.botao:hover{background:var(--amarelo-esc)}
+.botao:active{transform:translateY(1px)}
+.nota{margin-top:12px;font-size:.94rem}
+
+/* Topo */
+.marca-topo{display:flex;align-items:center;gap:10px;padding:18px 0;font-weight:800;color:var(--tinta)}
+.marca-topo svg{width:28px;height:28px;flex:none}
+.topo{padding:20px 0 56px}
+.topo .caixa{display:grid;gap:40px}
+.topo p.sub{margin:18px 0 26px;font-size:1.13rem;max-width:44ch}
+
+/* Planilha de exemplo */
+.planilha{border:1px solid var(--linha);border-radius:var(--raio);background:var(--branco);box-shadow:0 18px 44px rgba(22,22,22,.12);overflow:hidden;min-width:0}
+.pl-cab{padding:14px 16px;background:var(--tinta);color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
+.pl-cab span{font-weight:500;font-size:.86rem;color:#c9c9ce}
+.pl-metodo{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 12px 6px}
+.pl-metodo button{min-height:46px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--tinta);font-family:inherit;font-weight:700;font-size:.95rem;line-height:1.2;cursor:pointer}
+.pl-metodo button[aria-pressed=true]{background:var(--amarelo);border-color:var(--amarelo)}
+.pl-expl{padding:4px 16px 10px;font-size:.92rem}
+.pl-linha{display:grid;grid-template-columns:30px 1fr auto auto;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--linha);font-size:.96rem;color:var(--tinta);background:#fff}
+.pl-linha b{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--cinza);font-weight:800;font-size:.86rem}
+.pl-linha.primeira{background:#fffbd1}
+.pl-linha.primeira b{background:var(--amarelo)}
+.pl-linha .juros{color:var(--texto);font-size:.88rem;white-space:nowrap}
+.pl-linha .valor{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:78px;text-align:right}
+.pl-linha.paga{background:var(--verde-claro);color:var(--verde)}
+.pl-linha.paga b{background:var(--verde);color:#fff}
+.pl-linha.paga .nome{text-decoration:line-through}
+.pl-linha.paga .juros{color:var(--verde);font-weight:700}
+.pl-total{display:flex;justify-content:space-between;padding:14px 16px;border-top:2px solid var(--tinta);color:var(--tinta);font-weight:800;font-variant-numeric:tabular-nums}
+.legenda{margin-top:12px;font-size:.88rem;text-align:center}
+
+/* Dores */
+.dores{margin-top:28px;border-top:2px solid var(--tinta)}
+.dores li{padding:20px 0;border-bottom:1px solid var(--linha)}
+.dores p{margin-top:4px}
+
+/* Cartoes */
+.cartoes{display:grid;gap:18px;margin-top:30px}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:26px 22px}
+.cartao .formato{margin-top:2px;font-size:.94rem}
+.cartao h3{font-size:1.32rem;font-weight:800}
+.lista{margin-top:16px;display:grid;gap:11px}
+.lista li{position:relative;padding-left:30px}
+.lista li::before{content:"";position:absolute;left:3px;top:.32em;width:14px;height:7px;border:solid var(--verde);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.lista.nao li::before{border:0;width:16px;height:3px;top:.68em;left:2px;transform:none;background:#8b8b92;border-radius:2px}
+
+/* Fatos */
+.fatos{display:grid;gap:26px;margin-top:30px}
+.fatos li{border-top:6px solid var(--amarelo);padding-top:16px}
+.fatos p{margin-top:6px}
+
+/* Passos */
+.passos{display:grid;gap:26px;margin-top:32px}
+.passos li{display:grid;grid-template-columns:46px 1fr;gap:16px}
+.passos b{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--amarelo);color:var(--tinta);font-weight:800;font-size:1.25rem}
+.passos p{margin-top:2px}
+
+/* Oferta */
+.oferta{max-width:620px;margin:32px auto 0;background:#fff;border:2px solid var(--tinta);border-radius:22px;overflow:hidden}
+.of-corpo{padding:28px 22px}
+.oferta h3{font-size:1.4rem;font-weight:800}
+.preco{margin:12px 0 14px;color:var(--tinta);font-weight:800;font-size:clamp(3.2rem,16vw,4.4rem);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.preco small{font-size:.42em;letter-spacing:0;margin-right:6px}
+.oferta .lista{margin:22px 0}
+.extras{padding:24px 22px;background:var(--cinza);border-top:1px solid var(--linha)}
+.extras>p{font-size:.95rem;margin-top:4px}
+.extra{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.extra h4{font-size:1.02rem;font-weight:700;color:var(--tinta);line-height:1.35}
+.extra strong{white-space:nowrap}
+.extra p{grid-column:1/-1;font-size:.95rem}
+.extras .total{margin-top:16px;color:var(--tinta)}
+
+/* Garantia */
+.garantia{display:grid;gap:22px;align-items:center}
+.garantia svg{width:92px;height:92px}
+
+/* FAQ */
+.faq{margin-top:26px;border-top:2px solid var(--tinta);max-width:760px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:14px 0;cursor:pointer;color:var(--tinta);font-weight:700;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.7rem;font-weight:500;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 30px 20px 0}
+
+/* Final e rodape */
+.final{background:var(--tinta);color:#e4e4e7}
+.final h2{color:#fff}
+.final :focus-visible{outline-color:#fff}
+.final p{margin:14px 0 26px;max-width:48ch}
+.final .nota{margin:12px 0 0}
+footer{padding:34px 0;font-size:.9rem}
+footer p+p{margin-top:10px}
+
+/* Botao fixo (celular) */
+.fixo{position:fixed;inset:auto 0 0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linha);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.fixo.ativo{transform:none;visibility:visible}
+.fixo .botao{min-height:54px}
+
+@media(max-width:819px){footer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}}
+@media(min-width:620px){
+  .fatos{grid-template-columns:repeat(3,1fr)}
+  .garantia{grid-template-columns:auto 1fr}
+  .of-corpo,.extras{padding-left:36px;padding-right:36px}
+}
+@media(min-width:820px){
+  section{padding:88px 0}
+  .topo{padding:32px 0 88px}
+  .topo .caixa{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .topo .botao,.final .botao{width:auto;display:inline-flex;padding:16px 34px}
+  .dores{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  .cartoes{grid-template-columns:1fr 1fr;gap:24px}
+  .cartao{padding:34px}
+  .passos{grid-template-columns:1fr 1fr;gap:36px 48px}
+  #oferta h2{text-align:center}
+  .fixo{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="caixa">
+  <div class="marca-topo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ffe600"/><path d="M9 17l5 5 10-12" fill="none" stroke="#161616" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Plano Nome Limpo 2027
+  </div>
+</header>
+
+<main>
+<section class="topo" id="topo">
+  <div class="caixa">
+    <div>
+      <h1>Saiba exatamente o que você deve e <span class="marca">qual dívida pagar primeiro.</span></h1>
+      <p class="sub">Uma planilha e um guia para você começar 2027 com um plano claro, sem precisar guardar as contas na cabeça.</p>
+      <a class="botao" href="https://pay.kiwify.com.br/xGX90E9">Quero meu plano por R$&nbsp;19,90</a>
+      <p class="nota">Pagamento único. Acesso imediato. Garantia de 7 dias.</p>
+    </div>
+    <div>
+      <div class="planilha" role="group" aria-label="Exemplo da planilha: ordem de pagamento das dívidas">
+        <div class="pl-cab">Plano de ataque <span>Janeiro 2027</span></div>
+        <div class="pl-metodo">
+          <button type="button" data-metodo="avalanche" aria-pressed="true">Avalanche</button>
+          <button type="button" data-metodo="bola" aria-pressed="false">Bola de neve</button>
+        </div>
+        <p class="pl-expl" id="explica" aria-live="polite">Primeiro a dívida com o juro mais alto.</p>
+        <div id="linhas">
+          <div class="pl-linha primeira"><b>1</b><span class="nome">Cartão de crédito</span><span class="juros">14% ao mês</span><span class="valor">R$ 1.840</span></div>
+          <div class="pl-linha"><b>2</b><span class="nome">Cheque especial</span><span class="juros">8% ao mês</span><span class="valor">R$ 620</span></div>
+          <div class="pl-linha"><b>3</b><span class="nome">Carnê da loja</span><span class="juros">6% ao mês</span><span class="valor">R$ 380</span></div>
+          <div class="pl-linha"><b>4</b><span class="nome">Empréstimo</span><span class="juros">4% ao mês</span><span class="valor">R$ 2.400</span></div>
+        </div>
+        <div class="pl-linha paga"><b>✓</b><span class="nome">Conta de luz</span><span class="juros">Pago</span><span class="valor">R$ 145</span></div>
+        <div class="pl-total"><span>Falta pagar</span><span>R$ 5.240</span></div>
+      </div>
+      <p class="legenda">Exemplo ilustrativo. Toque nos métodos para ver a ordem mudar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fundo">
+  <div class="caixa">
+    <h2>Se o ano começa assim, falta um plano</h2>
+    <ul class="dores">
+      <li><h3>Janeiro já chega no vermelho</h3><p>As contas do começo do ano se juntam às que ficaram do ano passado.</p></li>
+      <li><h3>Você não sabe quanto deve</h3><p>Tem um pouco no cartão, um pouco na loja, um pouco no banco. O total é um chute.</p></li>
+      <li><h3>O telefone não para</h3><p>São ligações de cobrança em sequência, e você sem saber o que responder.</p></li>
+      <li><h3>Dá medo de negociar errado</h3><p>Você teme aceitar uma parcela que não cabe no mês e se enrolar de novo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="caixa">
+    <h2>O que você recebe</h2>
+    <p class="intro">A planilha faz as contas. O guia explica cada passo.</p>
+    <div class="cartoes">
+      <article class="cartao">
+        <h3>Planilha Plano Nome Limpo 2027</h3>
+        <p class="formato">Para Excel e Google Planilhas</p>
+        <ul class="lista">
+          <li>Lista de dívidas com os juros de cada uma</li>
+          <li>Alerta de dívidas com mais de 5 anos</li>
+          <li>Orçamento que mostra a sobra do mês</li>
+          <li>Plano de ataque: método avalanche ou bola de neve</li>
+          <li>Simulador de desconto na negociação</li>
+          <li>Acompanhamento mês a mês de 2027, com gráfico</li>
+        </ul>
+      </article>
+      <article class="cartao">
+        <h3>Guia “7 passos para quitar”</h3>
+        <p class="formato">Em PDF</p>
+        <ul class="lista">
+          <li>Consultar suas dívidas no Registrato e na Serasa</li>
+          <li>Organizar tudo em um só lugar</li>
+          <li>Calcular a sobra do mês</li>
+          <li>Escolher a ordem de pagamento</li>
+          <li>Negociar com o credor</li>
+          <li>Exigir o acordo por escrito</li>
+          <li>Acompanhar a baixa do nome</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="fundo">
+  <div class="caixa">
+    <h2>Você sabia?</h2>
+    <ul class="fatos">
+      <li><h3>Dá para consultar de graça</h3><p>O Registrato, do Banco Central, mostra as dívidas em seu nome em bancos e financeiras. O acesso é com conta gov.br prata ou ouro.</p></li>
+      <li><h3>Cobrança tem limite</h3><p>Pelo Código de Defesa do Consumidor, quem cobra não pode expor você ao ridículo nem fazer ameaças (art. 42).</p></li>
+      <li><h3>O acordo precisa deixar você viver</h3><p>A Lei do Superendividamento (Lei 14.181/2021) prevê que o acordo preserve um mínimo para você viver.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="caixa">
+    <h2>Como funciona</h2>
+    <ol class="passos">
+      <li><b>1</b><div><h3>Liste</h3><p>Anote cada dívida, o valor e os juros. O guia mostra onde consultar.</p></div></li>
+      <li><b>2</b><div><h3>Descubra a sobra</h3><p>Preencha o que entra e o que sai. A planilha mostra quanto resta por mês.</p></div></li>
+      <li><b>3</b><div><h3>Siga a ordem</h3><p>Escolha o método e veja qual dívida vem primeiro.</p></div></li>
+      <li><b>4</b><div><h3>Negocie e acompanhe</h3><p>Simule o desconto, peça o acordo por escrito e marque cada pagamento.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fundo" id="oferta">
+  <div class="caixa">
+    <h2>Comece seu plano hoje</h2>
+    <div class="oferta">
+      <div class="of-corpo">
+        <h3>Plano Nome Limpo 2027</h3>
+        <p class="preco"><small>R$</small>19,90</p>
+        <p>Pagamento único, com acesso imediato.</p>
+        <ul class="lista">
+          <li>Planilha Plano Nome Limpo 2027, para Excel e Google Planilhas</li>
+          <li>Guia em PDF “7 passos para quitar”</li>
+          <li>Garantia de 7 dias</li>
+        </ul>
+        <a class="botao" href="https://pay.kiwify.com.br/xGX90E9">Quero meu plano por R$&nbsp;19,90</a>
+        <p class="nota">Pix, cartão de crédito (até 12x) ou boleto.</p>
+      </div>
+      <div class="extras">
+        <h3>Adicionais opcionais no checkout</h3>
+        <p>Você só leva se marcar na hora de pagar.</p>
+        <div class="extra"><h4>Kit 20 Cartas e Mensagens Prontas</h4><strong>R$ 12,90</strong><p>Modelos para pedir desconto, fazer contraproposta, pedir o acordo por escrito, contestar dívida que você não reconhece, pedir a baixa do nome depois de pagar, parar ligações abusivas e reclamar no SAC, ouvidoria, consumidor.gov.br, Procon e Banco Central. Em PDF e Word editável.</p></div>
+        <div class="extra"><h4>Planilha Orçamento Mensal 2027</h4><strong>R$ 9,90</strong><p>Entradas e saídas por categoria, resumo do ano e uma aba para IPVA, IPTU, material escolar e matrícula, com o valor para guardar por mês.</p></div>
+        <p class="total">R$ 42,70 levando os 2 adicionais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="caixa garantia">
+    <svg viewBox="0 0 92 92" aria-hidden="true"><path d="M46 4l34 12v26c0 22-14 38-34 46C26 80 12 64 12 42V16z" fill="#0b7a3b"/><text x="46" y="57" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="38" fill="#fff">7</text></svg>
+    <div>
+      <h2>Garantia de 7 dias</h2>
+      <p class="intro">Abra a planilha, leia o guia e veja se serve para você. Se não servir, peça o reembolso pela Kiwify em até 7 dias e receba todo o valor de volta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fundo">
+  <div class="caixa">
+    <h2>Será que é para você?</h2>
+    <div class="cartoes">
+      <div class="cartao">
+        <h3>É para quem</h3>
+        <ul class="lista">
+          <li>Tem mais de uma dívida e não sabe por onde começar</li>
+          <li>Quer ver o total em um só lugar</li>
+          <li>Quer negociar sabendo quanto cabe no mês</li>
+          <li>Topa preencher a planilha e acompanhar</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <h3>Não é para quem</h3>
+        <ul class="lista nao">
+          <li>Procura empréstimo</li>
+          <li>Quer que alguém negocie no seu lugar</li>
+          <li>Espera um resultado garantido</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="caixa">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Funciona no celular?</summary><p>Sim. Você pode abrir a planilha no aplicativo Google Planilhas ou no Excel. O guia é um PDF e abre em qualquer celular. Para preencher tudo pela primeira vez, a tela do computador é mais confortável.</p></details>
+      <details><summary>Preciso saber Excel?</summary><p>Não. Você preenche os seus dados e a planilha faz as contas.</p></details>
+      <details><summary>Como recebo?</summary><p>A Kiwify envia o acesso para o e-mail que você informar na compra. No Pix e no cartão, isso acontece assim que o pagamento é aprovado. No boleto, é preciso esperar a compensação.</p></details>
+      <details><summary>Serve para dívida antiga?</summary><p>Sim. Você pode incluir dívidas de qualquer data. A planilha avisa quando uma delas tem mais de 5 anos, para você olhar com atenção antes de negociar.</p></details>
+      <details><summary>Vocês negociam por mim?</summary><p>Não. O material ajuda você a se organizar e a se preparar. Quem fala com o credor é você.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. O pagamento é único.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="caixa">
+    <h2>O primeiro passo é saber o total</h2>
+    <p>Liste suas dívidas, veja a ordem e comece 2027 com um plano para seguir.</p>
+    <a class="botao" href="https://pay.kiwify.com.br/xGX90E9">Quero meu plano por R$&nbsp;19,90</a>
+    <p class="nota">Pagamento único. Garantia de 7 dias.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="caixa">
+    <p>Este material é educativo. Não é assessoria jurídica nem financeira e não garante aprovação de acordos ou retirada de restrições, que dependem de cada credor.</p>
+    <p>Plano Nome Limpo 2027</p>
+  </div>
+</footer>
+
+<div class="fixo" id="fixo">
+  <a class="botao" href="https://pay.kiwify.com.br/xGX90E9">Quero meu plano por R$&nbsp;19,90</a>
+</div>
+
+<script>
+(function(){
+  // Planilha de exemplo: troca a ordem conforme o método
+  var dividas=[
+    {nome:"Cartão de crédito",juros:14,valor:1840},
+    {nome:"Cheque especial",juros:8,valor:620},
+    {nome:"Carnê da loja",juros:6,valor:380},
+    {nome:"Empréstimo",juros:4,valor:2400}
+  ];
+  var textos={avalanche:"Primeiro a dívida com o juro mais alto.",bola:"Primeiro a dívida de menor valor."};
+  var linhas=document.getElementById("linhas"),explica=document.getElementById("explica");
+  var botoes=document.querySelectorAll("[data-metodo]");
+  function mostrar(metodo){
+    var ordem=dividas.slice().sort(function(a,b){return metodo==="bola"?a.valor-b.valor:b.juros-a.juros});
+    linhas.innerHTML=ordem.map(function(d,i){
+      return '<div class="pl-linha'+(i?'':' primeira')+'"><b>'+(i+1)+'</b><span class="nome">'+d.nome+'</span><span class="juros">'+d.juros+'% ao mês</span><span class="valor">R$ '+d.valor.toLocaleString("pt-BR",{useGrouping:"always"})+'</span></div>';
+    }).join("");
+    explica.textContent=textos[metodo];
+    botoes.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.metodo===metodo))});
+  }
+  botoes.forEach(function(b){b.addEventListener("click",function(){mostrar(b.dataset.metodo)})});
+
+  // Botão fixo: aparece depois que o topo sai da tela
+  var fixo=document.getElementById("fixo"),topo=document.getElementById("topo");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(e){fixo.classList.toggle("ativo",!e[0].isIntersecting)}).observe(topo);
+  }else{fixo.classList.add("ativo")}
+})();
+</script>
+</body>
+</html>
